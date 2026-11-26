@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MrAdik – studijní weby</title>
+  <meta name="description" content="Rozcestník studijních webů: lekce, taháky a cvičné testy pro předměty na VŠB-TUO.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e3e6eb;
+      --text: #15181e;
+      --muted: #5f6672;
+      --fei: #2563eb;
+      --fei-soft: #e8efff;
+      --ekf: #0d9488;
+      --ekf-soft: #e0f5f2;
+      --shadow: 0 1px 2px rgba(16,24,40,.05), 0 4px 16px rgba(16,24,40,.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1015;
+        --surface: #171a21;
+        --border: #262b35;
+        --text: #e9ebef;
+        --muted: #9aa1ad;
+        --fei: #6d9bff;
+        --fei-soft: #1a2540;
+        --ekf: #3cc9b7;
+        --ekf-soft: #12302d;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 16px 40px; }
+
+    header { margin-bottom: 40px; }
+    header h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); font-size: 17px; max-width: 560px; }
+
+    section { margin-bottom: 36px; }
+    .fac-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      font-weight: 700; font-size: 13px; letter-spacing: .06em;
+      padding: 3px 10px; border-radius: 999px;
+      color: var(--c); background: var(--c-soft);
+    }
+    .fac-head h2 { font-size: 18px; margin: 0; font-weight: 600; }
+    .fac-head span.muted { color: var(--muted); font-size: 14px; }
+
+    .fei { --c: var(--fei); --c-soft: var(--fei-soft); }
+    .ekf { --c: var(--ekf); --c-soft: var(--ekf-soft); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+
+    a.card {
+      position: relative; display: flex; flex-direction: column; gap: 6px;
+      padding: 18px 18px 16px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: inherit; text-decoration: none; box-shadow: var(--shadow);
+      transition: transform .15s ease, border-color .15s ease;
+      overflow: hidden;
+    }
+    a.card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c);
+    }
+    a.card:hover, a.card:focus-visible { transform: translateY(-2px); border-color: var(--c); outline: none; }
+    .card .code { font-size: 22px; font-weight: 750; letter-spacing: -0.01em; color: var(--c); }
+    .card .name { font-weight: 600; }
+    .card .desc { color: var(--muted); font-size: 14px; }
+    .card .go { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--c); }
+    .card .go::after { content: " →"; transition: margin .15s ease; }
+    a.card:hover .go::after { margin-left: 4px; }
+
+    footer { margin-top: 48px; color: var(--muted); font-size: 13px; text-align: center; }
+    footer a { color: inherit; }
+
+    @media (prefers-reduced-motion: reduce) { a.card, .card .go::after { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Studijní weby</h1>
+      <p>Lekce, taháky a cvičné testy na zápočty a zkoušky. Vyber si předmět.</p>
+    </header>
+
+    <section class="fei">
+      <div class="fac-head">
+        <span class="badge">FEI</span>
+        <h2>Fakulta elektrotechniky a informatiky</h2>
+      </div>
+      <div class="grid">
+        <a class="card" href="/ulm-web/">
+          <span class="code">ULM</span>
+          <span class="desc">Lekce, taháky a cvičné testy, včetně predikátové logiky.</span>
+          <span class="go">Otevřít</span>
+        </a>
+        <a class="card" href="/zds-web/">
+          <span class="code">ZDS</span>
+          <span class="name">Základy digitálních systémů</span>
+          <span class="desc">Lekce, tahák a generátor příkladů na procvičování.</span>
+          <span class="go">Otevřít</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="ekf">
+      <div class="fac-head">
+        <span class="badge">EKF</span>
+        <h2>Ekonomická fakulta</h2>
+      </div>
+      <div class="grid">
+        <a class="card" href="/pe-web/">
+          <span class="code">PE</span>
+          <span class="desc">Studijní materiály a procvičování.</span>
+          <span class="go">Otevřít</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      VŠB – Technická univerzita Ostrava
+    </footer>
+  </div>
+</body>
+</html>
