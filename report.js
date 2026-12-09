@@ -1,5 +1,5 @@
 (function () {
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://report-button.mradikyt.workers.dev';
   const ITEMS = '.qq,.tq,.task,.dq,.gq,.mq,.sol,.zad,.qgroup ~ .q,[data-report]';
   const REASONS = [
     ['zadani', 'Špatné zadání nebo otázka'],
