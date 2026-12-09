@@ -14,6 +14,7 @@
   .rb-btn{display:block;width:max-content;margin:10px 0 0 auto;font:inherit;font-size:.85rem;line-height:1.4;color:var(--muted,#5f6672);cursor:pointer;border:1px solid var(--line,var(--border,#e3e6eb));border-radius:999px;padding:3px 12px;user-select:none;background:var(--bg,transparent)}
   .rb-btn:hover,.rb-btn:focus-visible{color:var(--bad,#c62828);border-color:var(--bad,#c62828);outline:none}
   .rb-btn.rb-done{cursor:default;color:var(--ok,#1a7f37);border-color:var(--ok,#1a7f37)}
+  .rb-btn.rb-in{display:inline-block;margin:0 0 0 10px;vertical-align:middle;font-size:.75rem;font-weight:400;letter-spacing:0;text-transform:none;padding:1px 9px}
   .rb-page .rb-btn{font-size:.95rem;padding:6px 16px;margin:0}
   .rb-page{margin:24px 0 0}
   .rb-ov{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(10,12,16,.55);padding:16px}
@@ -147,6 +148,18 @@
       const item = el.getAttribute('data-report') ? hash('id:' + el.getAttribute('data-report')) : hash(t);
       button(el, item, t, '⚑ Nahlásit chybu');
     });
+    document.querySelectorAll('main h2, main h3').forEach((h) => {
+      if (h.querySelector('.rb-btn') || h.closest(ITEMS) || h.closest('header,footer,nav,.rb-ov')) return;
+      const title = clean(h);
+      if (!title) return;
+      button(h, hash('sec:' + title), () => section(h, title), '⚑ Nahlásit', 'rb-in');
+    });
+  }
+
+  function section(h, title) {
+    let t = title, n = h.nextElementSibling;
+    while (n && t.length < 300 && !/^H[1-3]$/.test(n.tagName)) { t += ' | ' + clean(n); n = n.nextElementSibling; }
+    return t.slice(0, 300);
   }
 
   function start() {
