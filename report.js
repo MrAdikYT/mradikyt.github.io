@@ -11,10 +11,11 @@
   if (!ENDPOINT || !window.fetch) return;
 
   const css = `
-  .rb-btn{display:block;width:max-content;margin:8px 0 0 auto;font:inherit;font-size:.8rem;line-height:1.4;color:var(--muted,#5f6672);cursor:pointer;border-radius:4px;padding:2px 6px;user-select:none}
-  .rb-btn:hover,.rb-btn:focus-visible{color:var(--accent,var(--fei,#00a499));outline:none;background:var(--accent-soft,var(--fei-soft,#e0f4f2))}
-  .rb-btn.rb-done{cursor:default;color:var(--ok,#1a7f37);background:none}
-  .rb-page{margin:24px 0 0;font-size:.85rem}
+  .rb-btn{display:block;width:max-content;margin:10px 0 0 auto;font:inherit;font-size:.85rem;line-height:1.4;color:var(--muted,#5f6672);cursor:pointer;border:1px solid var(--line,var(--border,#e3e6eb));border-radius:999px;padding:3px 12px;user-select:none;background:var(--bg,transparent)}
+  .rb-btn:hover,.rb-btn:focus-visible{color:var(--bad,#c62828);border-color:var(--bad,#c62828);outline:none}
+  .rb-btn.rb-done{cursor:default;color:var(--ok,#1a7f37);border-color:var(--ok,#1a7f37)}
+  .rb-page .rb-btn{font-size:.95rem;padding:6px 16px;margin:0}
+  .rb-page{margin:24px 0 0}
   .rb-ov{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(10,12,16,.55);padding:16px}
   .rb-ov.rb-open{display:flex}
   .rb-pn{width:min(400px,100%);background:var(--card,var(--surface,#fff));color:var(--ink,var(--text,#15181e));border:1px solid var(--line,var(--border,#e3e6eb));border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.25);padding:18px 18px 14px;font-family:var(--sans,system-ui,sans-serif)}
@@ -157,7 +158,6 @@
     const wrap = document.createElement('div'); wrap.className = 'rb-page';
     host.appendChild(wrap);
     button(wrap, 'page', () => document.title, '⚑ Nahlásit chybu na této stránce');
-    wrap.firstChild.style.margin = '0';
     let t = null;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 50); })
       .observe(document.body, { childList: true, subtree: true });
